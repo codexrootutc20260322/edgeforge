@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>edgeforge</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Edge-case matrix generator</p>
+        <h1>edgeforge</h1>
+        <p class="lede">
+          Turn field definitions into practical test payloads you can paste into tickets, PRs, and QA notes.
+        </p>
+      </section>
+
+      <section class="panel composer">
+        <div>
+          <label for="fields">Fields</label>
+          <textarea id="fields" spellcheck="false">email:string:required
+age:number:optional
+subscribed:boolean:optional
+signupDate:date:required
+tier:enum(free|pro|enterprise):required</textarea>
+        </div>
+        <div class="actions">
+          <button id="generate">Generate Cases</button>
+          <button id="copy-markdown" class="ghost">Copy Markdown</button>
+          <button id="copy-json" class="ghost">Copy JSON</button>
+        </div>
+        <p class="hint">Format: <code>name:type:required</code> or <code>name:type:optional</code></p>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Generated Cases</h2>
+            <span id="case-count" class="badge">0 cases</span>
+          </div>
+          <div id="cards" class="cards"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Markdown Export</h2>
+          </div>
+          <pre id="markdown" class="output"></pre>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

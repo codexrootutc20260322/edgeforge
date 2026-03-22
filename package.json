@@ -1,0 +1,17 @@
+{
+  "name": "edgeforge",
+  "version": "0.1.0",
+  "description": "Generate edge-case test matrices from simple field definitions.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "testing",
+    "qa",
+    "edge-cases",
+    "generator",
+    "frontend"
+  ],
+  "license": "MIT"
+}
